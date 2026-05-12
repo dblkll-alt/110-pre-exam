@@ -1,0 +1,378 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #030814;
+  color: #f7f9ff;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(39, 91, 170, 0.16), transparent 35%),
+    radial-gradient(circle at 80% 20%, rgba(80, 130, 200, 0.08), transparent 30%),
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.nav {
+  width: 94%;
+  margin: 24px auto 0;
+  padding: 22px 34px;
+  border-radius: 28px;
+  background: rgba(5, 14, 32, 0.86);
+  border: 1px solid rgba(255,255,255,0.09);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  opacity: 0.96;
+  filter: drop-shadow(0 0 22px rgba(170, 210, 255, 0.28));
+}
+
+.brand span {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 6px;
+}
+
+nav {
+  display: flex;
+  gap: 34px;
+}
+
+nav a {
+  color: rgba(255,255,255,0.82);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hero,
+.services,
+.system,
+.app {
+  width: 94%;
+  margin: 28px auto;
+  border-radius: 42px;
+  background: linear-gradient(145deg, rgba(6, 18, 42, 0.94), rgba(2, 8, 20, 0.98));
+  border: 1px solid rgba(255,255,255,0.09);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero {
+  min-height: 840px;
+  padding: 78px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.85fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  bottom: -90px;
+  width: 620px;
+  height: 620px;
+  background: url("logo.png") center / contain no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.hero-text,
+.hero-panel {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: rgba(220, 235, 255, 0.72);
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: clamp(86px, 11vw, 165px);
+  line-height: 0.88;
+  letter-spacing: 0.05em;
+  margin-bottom: 34px;
+}
+
+.hero h2,
+.services h2,
+.system h2,
+.app h2 {
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 1.02;
+  margin-bottom: 26px;
+}
+
+.hero-description,
+.app p,
+.card p,
+.step p {
+  font-size: 20px;
+  line-height: 1.7;
+  color: rgba(247,249,255,0.72);
+}
+
+.buttons,
+.store-buttons {
+  display: flex;
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.btn,
+.store-buttons button {
+  padding: 18px 34px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.13);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  background: #eaf3ff;
+  color: #061022;
+}
+
+.secondary,
+.store-buttons button {
+  background: rgba(255,255,255,0.04);
+  color: white;
+}
+
+.hero-panel {
+  padding: 38px;
+  border-radius: 34px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(18px);
+}
+
+.panel-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+input {
+  width: 100%;
+  height: 60px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.035);
+  color: white;
+  padding: 0 18px;
+  margin-bottom: 20px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.tags span {
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.metric-box {
+  padding: 30px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.metric-box p {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+}
+
+.metric-box strong {
+  display: block;
+  font-size: 88px;
+  line-height: 1;
+  margin: 12px 0;
+}
+
+.services,
+.system,
+.app {
+  padding: 72px;
+}
+
+.cards,
+.steps {
+  display: grid;grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 42px;
+}
+
+.steps {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.card,
+.step {
+  min-height: 230px;
+  padding: 34px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.09);
+}
+
+.card h3,
+.step h3 {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.step span {
+  display: block;
+  color: rgba(165, 205, 255, 0.9);
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.app {
+  min-height: 760px;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: center;
+  gap: 70px;
+  margin-bottom: 90px;
+}
+
+.big-logo {
+    width: 520px;
+    height: auto;
+    max-width: none;
+    display: block;
+    margin-bottom: 45px;
+
+    filter:
+        drop-shadow(0 0 28px rgba(180,220,255,0.28))
+        drop-shadow(0 0 70px rgba(70,120,255,0.16));
+
+    opacity: 0.95;
+}
+
+.phone {
+  width: 370px;
+  height: 690px;
+  border-radius: 54px;
+  padding: 18px;
+  background: linear-gradient(160deg, #08101f, #0d1c39);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  justify-self: center;
+}
+
+.phone-screen {
+  height: 100%;
+  border-radius: 40px;
+  padding: 44px;
+  background: linear-gradient(180deg, rgba(12, 28, 58, 0.98), rgba(3, 8, 18, 0.98));
+}
+
+.phone-screen p {
+  color: rgba(255,255,255,0.7);
+}
+
+.phone-screen h3 {
+  font-size: 88px;
+  margin: 18px 0 28px;
+}
+
+.line {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eaf3ff, #5c8dff);
+  margin-bottom: 34px;
+}
+
+.phone-screen span {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 19px;
+  color: rgba(255,255,255,0.82);
+}
+
+@media (max-width: 1000px) {
+  .nav {
+    padding: 18px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .brand img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .brand span {
+    font-size: 18px;
+  }
+
+  .hero,
+  .app {
+    grid-template-columns: 1fr;
+    padding: 38px;
+  }
+
+  .services,
+  .system {
+    padding: 38px;
+  }
+
+  .cards,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .phone {
+    width: 100%;
+    max-width: 360px;
+  }
+}
